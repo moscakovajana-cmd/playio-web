@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modrý dobrodruh – hra pro děti | Playio</title>
+<meta name="description" content="Modrý dobrodruh – dětská hra v prohlížeči. Vyber si výpravu s kartami, kde u každé překážky rozhoduješ, jak dál, nebo akční skákačku na gamepad či tablet.">
+<meta property="og:title" content="Modrý dobrodruh">
+<meta property="og:description" content="Dětská hra v prohlížeči – dvě varianty: výprava s kartami a akční skákačka.">
+<meta property="og:image" content="https://www.playio.cz/modrydobrodruh/img/karty.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root {
+  --paper: #fffdf6; --paper-2: #f4ecda; --ink: #2e3348; --ink-soft: #5b6178;
+  --blue: #5f9ce0; --blue-soft: #a9cff4; --orange: #f2a242; --orange-soft: #ffd39a; --green: #5fae4c; --sky: #bfe3f5;
+  --display: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --wob: 16px 22px 14px 24px / 22px 14px 24px 16px;
+  --wob-big: 28px 38px 30px 42px / 38px 28px 42px 30px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--sky); }
+body {
+  margin: 0; min-height: 100vh; font-family: var(--display); color: var(--ink);
+  background: linear-gradient(#bfe3f5 0, #e6f4f2 340px, #dff0d6 340px, #cde8bd 100%);
+  padding: calc(18px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.brand { font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: .02em; }
+
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.hero img { width: 150px; height: auto; border: 4px solid var(--ink); border-radius: var(--wob-big); box-shadow: 4px 6px 0 var(--ink); transform: rotate(-3deg); background: var(--paper); }
+.logo { margin: 0; font-size: clamp(42px, 8vw, 84px); line-height: .92; font-weight: 800; color: var(--blue-soft); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; letter-spacing: .02em; transform: rotate(-1.5deg); }
+.logo span { display: block; color: var(--orange); }
+.lead { margin: 10px 0 0; font-size: clamp(18px, 2.4vw, 22px); font-weight: 600; max-width: 34em; text-wrap: balance; }
+
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.card { display: flex; flex-direction: column; background: var(--paper); border: 4px solid var(--ink); border-radius: var(--wob-big); box-shadow: 5px 7px 0 var(--ink); overflow: hidden; }
+.card:nth-child(2) { border-radius: 38px 28px 42px 30px / 28px 42px 30px 38px; }
+.shot { display: block; position: relative; border-bottom: 4px solid var(--ink); color: var(--ink); text-decoration: none; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.tag { position: absolute; top: 12px; left: 12px; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--wob); padding: 0 12px; font-weight: 800; font-size: 15px; box-shadow: 2px 3px 0 var(--ink); }
+.body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.body h2 { margin: 0; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.05; font-weight: 800; }
+.body p { margin: 0; font-size: 18px; line-height: 1.4; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 16px; font-weight: 600; color: var(--ink-soft); }
+.facts li { padding-left: 6.4em; text-indent: -6.4em; }
+.facts b { display: inline-block; text-indent: 0; color: var(--ink); width: 6.4em; }
+.key { display: inline-block; text-indent: 0; min-width: 1.7em; padding: 0 6px; text-align: center; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-weight: 800; font-size: 14px; line-height: 1.5; }
+.play { margin-top: auto; align-self: flex-start; display: inline-block; font-weight: 800; font-size: 26px; letter-spacing: .04em; text-decoration: none; color: var(--ink);
+  background: var(--orange); border: 3px solid var(--ink); border-radius: var(--wob); box-shadow: 3px 4px 0 var(--ink); padding: 6px 30px 4px; }
+.card:nth-child(2) .play { background: var(--blue-soft); }
+.play:hover { transform: translateY(-2px) rotate(-1deg); }
+.play:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.play:focus-visible, .brand:focus-visible { outline: 3px dashed var(--blue); outline-offset: 4px; }
+
+.parents { background: var(--paper); border: 3px dashed var(--ink-soft); border-radius: var(--wob-big); padding: 16px 20px; display: grid; gap: 6px; }
+.parents h3 { margin: 0; font-size: 22px; font-weight: 800; }
+.parents p { margin: 0; font-size: 17px; line-height: 1.45; max-width: 62em; }
+footer { text-align: center; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+footer a { color: inherit; }
+
+@media (max-width: 760px) {
+  .choices { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .hero img { width: 120px; }
+  .lead { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .play:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="/">playio</a></header>
+
+  <section class="hero">
+    <img src="img/hrdina.jpg" width="280" height="360" alt="Modrý dobrodruh – modrá postavička s oranžovými skvrnami">
+    <div>
+      <h1 class="logo">Modrý <span>dobrodruh</span></h1>
+      <p class="lead">Dětská hra, která běží rovnou v prohlížeči. Vyber si, jak chceš dnes hrát.</p>
+    </div>
+  </section>
+
+  <main class="choices">
+    <article class="card">
+      <a class="shot" href="karty/" tabindex="-1" aria-hidden="true"><img src="img/karty.jpg" width="800" height="480" alt="" loading="lazy"><span class="tag">od 5 let</span></a>
+      <div class="body">
+        <h2>Výprava s kartami</h2>
+        <p>Dobrodruh sám běží a u každé překážky se zastaví. Ty vybereš jednu ze tří obrázkových karet – přeskočit, podlézt, obejít, nebo přeplavat? Na konci každého světa čeká truhla s pokladem.</p>
+        <ul class="facts">
+          <li><b>Svět</b> 64 krajů: louky, sníh, oceány, jeskyně, Nether i End</li>
+          <li><b>Ovládání</b> klik nebo prst na kartu, <span class="key">←</span><span class="key">→</span> uhýbání, <span class="key">Ctrl</span> štít a meč</li>
+          <li><b>Hodí se pro</b> děti, které ještě nečtou – karty mají obrázky</li>
+        </ul>
+        <a class="play" href="karty/">HRÁT</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="skakacka/" tabindex="-1" aria-hidden="true"><img src="img/skakacka.jpg" width="800" height="480" alt="" loading="lazy"><span class="tag">gamepad · tablet</span></a>
+      <div class="body">
+        <h2>Akční skákačka</h2>
+        <p>Běhej po cestičkách, přeskakuj propasti, rozbíjej bedny otočkou a sbírej hvězdičky. Úrovně se postupně odemykají, první jsou klidné na naučení ovládání.</p>
+        <ul class="facts">
+          <li><b>Gamepad</b> páčka běh, <span class="key">A</span> skok, <span class="key">B</span>/<span class="key">X</span> otočka</li>
+          <li><b>Tablet</b> tlačítka na obrazovce, drž ho na šířku</li>
+          <li><b>Hodí se pro</b> děti, které chtějí víc akce</li>
+        </ul>
+        <a class="play" href="skakacka/">HRÁT</a>
+      </div>
+    </article>
+  </main>
+
+  <section class="parents" aria-labelledby="pr">
+    <h3 id="pr">Pro rodiče</h3>
+    <p>Nic se neinstaluje a není potřeba registrace. Postup ve hře se ukládá jen v tomto prohlížeči. Ve výpravě s kartami si dítě zadá přezdívku – stačí vymyšlené jméno, ne skutečné.</p>
+  </section>
+
+  <footer>Modrý dobrodruh · <a href="/">playio.cz</a></footer>
+</div>
+</body>
+</html>

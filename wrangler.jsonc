@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers – web Playio (playio.cz)
+  "name": "playio-web",
+  "main": "cf-worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "html_handling": "none"
+  }
+}
