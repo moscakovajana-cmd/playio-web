@@ -65,6 +65,13 @@ h1 .red { color: var(--red); }
 .glyphs .gap { width: 14px; }
 .glyphs line, .glyphs polyline { stroke: var(--ink); stroke-width: 2.4; fill: none; stroke-linecap: square; }
 .glyphs circle { fill: var(--ink); }
+.key { margin: 16px 0 0; }
+.key .label { margin-bottom: 6px; }
+.keygrid { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.keygrid svg { width: 84px; height: 84px; }
+.keygrid line { stroke: var(--ink); stroke-width: 2; }
+.keygrid circle { fill: var(--ink); }
+.keygrid text { font-family: var(--mono); font-size: 14px; font-weight: 600; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 .answer { margin: 14px 0 0; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .answer button { font: inherit; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 0; padding: 7px 14px; cursor: pointer; }
 .answer button:hover { background: var(--red); }
@@ -103,6 +110,10 @@ footer { display: flex; justify-content: space-between; gap: 16px; font-size: 13
     <div class="cipher">
       <p class="label">Zkus první šifru</p>
       <div class="glyphs" id="glyphs" role="img" aria-label="Krátká zpráva zapsaná zednářskou šifrou"></div>
+      <div class="key">
+        <p class="label">Klíč</p>
+        <div class="keygrid" id="keygrid" role="img" aria-label="Klíč k zednářské šifře: písmena A až Z rozmístěná ve dvou mřížkách a dvou křížích, druhá mřížka a druhý kříž mají u písmen tečku"></div>
+      </div>
       <div class="answer">
         <button type="button" id="reveal">Ukázat řešení</button>
         <output id="out" aria-live="polite"></output>
@@ -166,6 +177,30 @@ footer { display: flex; justify-content: space-between; gap: 16px; font-size: 13
     if (ch === ' ') { const g = document.createElement('span'); g.className = 'gap'; box.append(g); }
     else box.append(glyph(ch));
   }
+  // klíč: dvě mřížky # a dva kříže X
+  const kg = document.getElementById('keygrid');
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  [0, 1].forEach(dot => {
+    const svg = el('svg', { viewBox: '0 0 84 84', 'aria-hidden': 'true' });
+    [28, 56].forEach(v => { svg.append(el('line', { x1: v, y1: 2, x2: v, y2: 82 })); svg.append(el('line', { x1: 2, y1: v, x2: 82, y2: v })); });
+    for (let i = 0; i < 9; i++) {
+      const cx = 14 + (i % 3) * 28, cy = 14 + Math.floor(i / 3) * 28;
+      const t = el('text', { x: cx, y: dot ? cy - 3 : cy }); t.textContent = A[dot * 9 + i]; svg.append(t);
+      if (dot) svg.append(el('circle', { cx, cy: cy + 8, r: 2.4 }));
+    }
+    kg.append(svg);
+  });
+  [0, 1].forEach(dot => {
+    const svg = el('svg', { viewBox: '0 0 84 84', 'aria-hidden': 'true' });
+    svg.append(el('line', { x1: 6, y1: 6, x2: 78, y2: 78 })); svg.append(el('line', { x1: 78, y1: 6, x2: 6, y2: 78 }));
+    const pos = [[42, 16, 42, 30], [16, 42, 30, 42], [68, 42, 54, 42], [42, 68, 42, 54]];
+    pos.forEach((p, i) => {
+      const t = el('text', { x: p[0], y: p[1] }); t.textContent = A[18 + dot * 4 + i]; svg.append(t);
+      if (dot) svg.append(el('circle', { cx: p[2], cy: p[3], r: 2.4 }));
+    });
+    kg.append(svg);
+  });
+
   const out = document.getElementById('out'), btn = document.getElementById('reveal');
   btn.addEventListener('click', () => {
     const on = !out.textContent;
