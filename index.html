@@ -3,308 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Playio – hry, které začínají na papíře a pokračují na tabletu</title>
-<meta name="description" content="Playio připravuje dobrodružné hry pro děti: příběh na pokračování, šifry na papíře a mise na tabletu. První výprava: Rozbitý stroj času.">
-<meta property="og:title" content="Playio – Rozbitý stroj času">
-<meta property="og:description" content="Stroj času se porouchal a kousky historie se rozsypaly. Brzy budou děti pomáhat s opravou – tužkou, nůžkami i tabletem.">
+<title>playio</title>
+<meta name="description" content="Hry pro děti, které začínají na papíře. Dopis, šifra, tužka – a teprve pak kousek hry na tabletu. Připravujeme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 :root {
-  --paper: #fffdf6; --paper-2: #f4ecda; --ink: #2e3348; --ink-soft: #5b6178;
-  --night: #262b4a; --night-2: #353c66; --brass: #e8b04a; --brass-d: #b9812a;
-  --blue: #5f9ce0; --blue-soft: #a9cff4; --orange: #f2a242; --mint: #8fd6c0; --pink: #f3a6b8;
-  --display: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
-  --wob: 16px 22px 14px 24px / 22px 14px 24px 16px;
-  --wob-big: 28px 38px 30px 42px / 38px 28px 42px 30px;
-  color-scheme: light;
+  --paper: #efeae0;
+  --ink: #161616;
+  --red: #d63a1e;
+  --line: rgba(22,22,22,.18);
+  --head: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html { background: var(--night); }
-body { margin: 0; font-family: var(--display); color: var(--ink); background: var(--paper-2); }
-a:focus-visible { outline: 3px dashed var(--brass); outline-offset: 4px; }
-
-/* ---------- hero (noc, hvězdy, stroj) ---------- */
-.hero {
-  position: relative; overflow: hidden; color: #fff;
-  background:
-    radial-gradient(circle at 78% 42%, rgba(232,176,74,.22), transparent 38%),
-    radial-gradient(2px 2px at 12% 18%, #fff 60%, transparent 61%),
-    radial-gradient(2px 2px at 32% 8%, #fff 60%, transparent 61%),
-    radial-gradient(1.5px 1.5px at 46% 26%, #fff 60%, transparent 61%),
-    radial-gradient(2px 2px at 8% 62%, #fff 60%, transparent 61%),
-    radial-gradient(1.5px 1.5px at 24% 80%, #fff 60%, transparent 61%),
-    radial-gradient(2px 2px at 60% 10%, #fff 60%, transparent 61%),
-    radial-gradient(1.5px 1.5px at 92% 14%, #fff 60%, transparent 61%),
-    radial-gradient(2px 2px at 54% 74%, #fff 60%, transparent 61%),
-    linear-gradient(170deg, var(--night) 0%, var(--night-2) 100%);
-  padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 90px;
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body {
+  font-family: var(--mono); font-size: 16px; line-height: 1.55;
+  min-height: 100vh; display: flex; flex-direction: column;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) clamp(18px, 5vw, 64px) calc(22px + env(safe-area-inset-bottom, 0px));
+  background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px);
+  background-size: 5px 5px;
 }
-.hero::after { /* zubatý okraj jako utržený papír */
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 34px;
-  background: var(--paper-2);
-  clip-path: polygon(0 60%, 4% 30%, 9% 55%, 14% 25%, 20% 60%, 26% 35%, 31% 65%, 37% 30%, 43% 58%, 49% 28%, 55% 62%, 61% 32%, 67% 60%, 72% 26%, 78% 56%, 84% 30%, 90% 62%, 95% 34%, 100% 55%, 100% 100%, 0 100%);
+::selection { background: var(--red); color: var(--paper); }
+a { color: inherit; }
+
+/* ořezové značky jako na tiskovém archu */
+.crop { position: fixed; width: 22px; height: 22px; pointer-events: none; }
+.crop::before, .crop::after { content: ""; position: absolute; background: var(--ink); }
+.crop::before { width: 22px; height: 1px; } .crop::after { width: 1px; height: 22px; }
+.c1 { top: 10px; left: 10px; } .c2 { top: 10px; right: 10px; transform: scaleX(-1); }
+.c3 { bottom: 10px; left: 10px; transform: scaleY(-1); } .c4 { bottom: 10px; right: 10px; transform: scale(-1); }
+
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 14px; letter-spacing: .04em; }
+.logo { font-family: var(--head); font-weight: 900; font-size: 30px; letter-spacing: .01em; text-decoration: none; }
+.status { text-transform: uppercase; }
+.status i { font-style: normal; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red); margin-right: 8px; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1180px; width: 100%; margin: 0 auto; padding: 6vh 0 4vh; }
+
+h1 {
+  margin: 0; font-family: var(--head); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(64px, 13.5vw, 196px); line-height: .9; letter-spacing: -.005em;
 }
-.wrap { max-width: 1080px; margin: 0 auto; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { font-weight: 800; font-size: 30px; color: #fff; text-decoration: none; letter-spacing: .02em; }
-.brand span { color: var(--brass); }
-.toplink { color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; border-bottom: 2px dashed rgba(255,255,255,.5); }
+h1 .row { display: block; white-space: nowrap; }
+h1 .red { color: var(--red); }
 
-.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; margin-top: 34px; }
-.badge { display: inline-block; background: var(--brass); color: var(--ink); font-weight: 800; font-size: 16px; letter-spacing: .06em; text-transform: uppercase;
-  border: 3px solid var(--ink); border-radius: var(--wob); box-shadow: 3px 4px 0 #11142a; padding: 1px 14px 0; transform: rotate(-2deg); }
-h1 { margin: 18px 0 0; font-size: clamp(40px, 6.4vw, 76px); line-height: .98; font-weight: 800; letter-spacing: .01em; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--brass); }
-.lead { margin: 18px 0 0; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.45; font-weight: 500; max-width: 31em; color: #e6e8f6; }
-.lead b { color: #fff; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 26px; }
-.btn { display: inline-block; font-weight: 800; font-size: 21px; text-decoration: none; color: var(--ink); background: var(--brass);
-  border: 3px solid var(--ink); border-radius: var(--wob); box-shadow: 3px 4px 0 #11142a; padding: 6px 24px 4px; }
-.btn.alt { background: var(--paper); }
-.btn:hover { transform: translateY(-2px) rotate(-1deg); }
-.btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 #11142a; }
-.soon { font-size: 16px; font-weight: 600; color: #c9cce4; }
+.cut { position: relative; margin: clamp(28px, 5vh, 52px) 0 clamp(22px, 4vh, 36px); border-top: 2px dashed var(--ink); height: 0; }
+.cut span { position: absolute; top: -.85em; right: 0; background: var(--paper); padding-left: 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 
-.machine { width: 100%; max-width: 520px; justify-self: center; filter: drop-shadow(6px 10px 0 rgba(10,12,30,.45)); }
-.gear-a { transform-origin: 112px 300px; animation: spin 9s linear infinite; }
-.gear-b { transform-origin: 360px 318px; animation: spin 6s linear infinite reverse; }
-.gear-c { transform-origin: 330px 92px; animation: wobble 2.6s ease-in-out infinite; }
-.hand { transform-origin: 230px 196px; animation: jitter 1.7s steps(1) infinite; }
-.spark { animation: blink 1.2s ease-in-out infinite; }
-.spark.s2 { animation-delay: .5s; } .spark.s3 { animation-delay: .9s; }
-.flying { animation: float 4s ease-in-out infinite; }
-.flying.f2 { animation-delay: -1.4s; } .flying.f3 { animation-delay: -2.6s; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes wobble { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
-@keyframes jitter { 0% { transform: rotate(40deg); } 25% { transform: rotate(-120deg); } 50% { transform: rotate(95deg); } 75% { transform: rotate(-20deg); } }
-@keyframes blink { 0%,100% { opacity: 0; } 40%,60% { opacity: 1; } }
-@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(6deg); } }
+.text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(22px, 5vw, 72px); align-items: start; }
+.text p { margin: 0; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55; max-width: 34em; }
+.text p strong { font-weight: 600; background: linear-gradient(transparent 62%, rgba(214,58,30,.28) 62%); }
 
-/* ---------- obsah ---------- */
-main { padding: 26px 20px calc(36px + env(safe-area-inset-bottom, 0px)); }
-section + section { margin-top: 54px; }
-.kicker { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brass-d); }
-h2 { margin: 2px 0 0; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.05; font-weight: 800; text-wrap: balance; }
-.intro { margin: 10px 0 0; font-size: 19px; line-height: 1.5; max-width: 40em; color: var(--ink-soft); font-weight: 500; }
+.cipher { border-left: 2px solid var(--ink); padding-left: 18px; }
+.cipher .label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+.glyphs { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; min-height: 34px; }
+.glyphs svg { width: 26px; height: 26px; overflow: visible; }
+.glyphs .gap { width: 14px; }
+.glyphs line, .glyphs polyline { stroke: var(--ink); stroke-width: 2.4; fill: none; stroke-linecap: square; }
+.glyphs circle { fill: var(--ink); }
+.answer { margin: 14px 0 0; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.answer button { font: inherit; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 0; padding: 7px 14px; cursor: pointer; }
+.answer button:hover { background: var(--red); }
+.answer button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.answer output { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 
-.story { display: grid; grid-template-columns: 1.2fr .8fr; gap: 26px; align-items: stretch; }
-.letter { position: relative; background: var(--paper); border: 4px solid var(--ink); border-radius: var(--wob-big); box-shadow: 6px 8px 0 var(--ink); padding: 26px 28px 24px; transform: rotate(-.8deg); }
-.letter p { margin: 0 0 12px; font-size: 20px; line-height: 1.5; font-weight: 500; }
-.letter .sig { text-align: right; font-weight: 800; margin: 0; }
-.stamp { position: absolute; top: -18px; right: 22px; background: var(--pink); border: 3px dashed var(--ink); padding: 4px 10px; font-weight: 800; font-size: 15px; transform: rotate(6deg); }
-.pieces { background: var(--night); color: #fff; border: 4px solid var(--ink); border-radius: 38px 28px 42px 30px / 28px 42px 30px 38px; box-shadow: 6px 8px 0 var(--ink); padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
-.pieces h3 { margin: 0; font-size: 24px; font-weight: 800; color: var(--brass); }
-.pieces ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.pieces li { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 600; }
-.pieces li span { flex: none; width: 40px; height: 40px; display: grid; place-items: center; font-size: 22px; background: var(--night-2); border: 2px solid var(--brass); border-radius: 12px; }
+footer { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: .04em; border-top: 1px solid var(--line); padding-top: 12px; }
 
-.steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
-.steps li { counter-increment: s; position: relative; background: var(--paper); border: 4px solid var(--ink); border-radius: var(--wob-big); box-shadow: 5px 6px 0 var(--ink); padding: 34px 18px 18px; }
-.steps li:nth-child(even) { transform: rotate(1deg); border-radius: 38px 28px 42px 30px / 28px 42px 30px 38px; }
-.steps li:nth-child(odd) { transform: rotate(-1deg); }
-.steps li::before { content: counter(s); position: absolute; top: -20px; left: 16px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 24px; font-weight: 800; background: var(--brass); border: 3px solid var(--ink); border-radius: 50%; }
-.steps li:nth-child(2)::before { background: var(--mint); } .steps li:nth-child(3)::before { background: var(--blue-soft); } .steps li:nth-child(4)::before { background: var(--pink); }
-.steps .ico { font-size: 34px; line-height: 1; }
-.steps h3 { margin: 8px 0 4px; font-size: 22px; line-height: 1.1; font-weight: 800; }
-.steps p { margin: 0; font-size: 17px; line-height: 1.4; color: var(--ink-soft); font-weight: 500; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.chip { background: var(--paper); border: 3px solid var(--ink); border-radius: var(--wob); box-shadow: 3px 4px 0 var(--ink); padding: 4px 16px 2px; font-size: 19px; font-weight: 700; }
-.chip:nth-child(3n+1) { background: #fff3d6; } .chip:nth-child(3n+2) { background: #dff3ec; } .chip:nth-child(3n) { background: #e3eefb; }
-
-.parents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
-.parents div { background: var(--paper); border: 3px dashed var(--ink-soft); border-radius: var(--wob-big); padding: 16px 18px; }
-.parents h3 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
-.parents p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink-soft); font-weight: 500; }
-
-.game { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; background: #cde8bd; border: 4px solid var(--ink); border-radius: var(--wob-big); box-shadow: 6px 8px 0 var(--ink); padding: 18px 22px; }
-.game img { width: 96px; height: auto; border: 3px solid var(--ink); border-radius: 22px 28px 20px 30px; transform: rotate(-3deg); background: var(--paper); }
-.game h2 { font-size: clamp(26px, 3.2vw, 34px); }
-.game p { margin: 4px 0 0; font-size: 18px; line-height: 1.4; font-weight: 500; }
-.game .btn { box-shadow: 3px 4px 0 var(--ink); white-space: nowrap; }
-
-footer { margin-top: 48px; text-align: center; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
-
-@media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .machine { max-width: 360px; order: -1; }
-  .story { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px; }
-  .parents { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .text { grid-template-columns: 1fr; }
+  .cut span { font-size: 11px; }
+  footer span + span { display: none; }
 }
-@media (max-width: 560px) {
-  .steps { grid-template-columns: 1fr; }
-  .game { grid-template-columns: 1fr; justify-items: start; }
-  .toplink { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
-  .btn:hover { transform: none; }
-}
+@media (prefers-reduced-motion: reduce) { .status i { animation: none; } }
 </style>
 </head>
 <body>
+<span class="crop c1"></span><span class="crop c2"></span><span class="crop c3"></span><span class="crop c4"></span>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="/">play<span>io</span></a>
-      <a class="toplink" href="/modrydobrodruh/">Hrát Modrého dobrodruha →</a>
-    </div>
-
-    <div class="hero-grid">
-      <div>
-        <span class="badge">Připravujeme</span>
-        <h1>Stroj času se porouchal. <em>Kdo ho opraví?</em></h1>
-        <p class="lead">Jedno zaskřípění, záblesk – a kousky historie se rozsypaly napříč staletími. Rytíř je bez meče, dinosaurovi chybí vajíčko a pyramida stojí vzhůru nohama. <b>Brzy budou malí opraváři luštit šifry na papíře a plnit mise na tabletu</b>, aby stroj zase rozběhli.</p>
-        <div class="cta-row">
-          <a class="btn" href="#jak">Jak to bude fungovat</a>
-          <span class="soon">První díly chystáme právě teď.</span>
-        </div>
-      </div>
-
-      <!-- Ilustrace: rozbitý stroj času -->
-      <svg class="machine" viewBox="0 0 460 420" role="img" aria-label="Kreslený rozbitý stroj času s ozubenými koly, prasklými hodinami a jiskrami">
-        <defs>
-          <g id="tooth"><rect x="-9" y="-62" width="18" height="18" rx="4"/></g>
-        </defs>
-        <!-- velké kolo vlevo -->
-        <g class="gear-a" fill="#e8b04a" stroke="#2e3348" stroke-width="5" stroke-linejoin="round">
-          <g transform="translate(112 300)">
-            <use href="#tooth"/><use href="#tooth" transform="rotate(30)"/><use href="#tooth" transform="rotate(60)"/><use href="#tooth" transform="rotate(90)"/>
-            <use href="#tooth" transform="rotate(120)"/><use href="#tooth" transform="rotate(150)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(210)"/>
-            <use href="#tooth" transform="rotate(240)"/><use href="#tooth" transform="rotate(270)"/><use href="#tooth" transform="rotate(300)"/><use href="#tooth" transform="rotate(330)"/>
-            <circle r="50"/><circle r="16" fill="#353c66"/>
-          </g>
-        </g>
-        <!-- menší kolo vpravo -->
-        <g class="gear-b" fill="#8fd6c0" stroke="#2e3348" stroke-width="5" stroke-linejoin="round">
-          <g transform="translate(360 318) scale(.72)">
-            <use href="#tooth"/><use href="#tooth" transform="rotate(40)"/><use href="#tooth" transform="rotate(80)"/><use href="#tooth" transform="rotate(120)"/>
-            <use href="#tooth" transform="rotate(160)"/><use href="#tooth" transform="rotate(200)"/><use href="#tooth" transform="rotate(240)"/><use href="#tooth" transform="rotate(280)"/><use href="#tooth" transform="rotate(320)"/>
-            <circle r="50"/><circle r="18" fill="#353c66"/>
-          </g>
-        </g>
-        <!-- tělo stroje -->
-        <path d="M120 138 Q118 112 146 110 L316 106 Q344 106 344 134 L348 300 Q348 326 320 328 L150 332 Q122 332 122 304 Z" fill="#5f9ce0" stroke="#2e3348" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M140 300 L330 296" stroke="#2e3348" stroke-width="4" stroke-linecap="round" opacity=".35"/>
-        <!-- nohy -->
-        <path d="M150 330 L138 372 M318 326 L332 372" stroke="#2e3348" stroke-width="8" stroke-linecap="round"/>
-        <ellipse cx="136" cy="378" rx="24" ry="8" fill="#2e3348"/><ellipse cx="334" cy="378" rx="24" ry="8" fill="#2e3348"/>
-        <!-- ciferník -->
-        <circle cx="230" cy="196" r="66" fill="#fffdf6" stroke="#2e3348" stroke-width="6"/>
-        <g stroke="#2e3348" stroke-width="5" stroke-linecap="round">
-          <path d="M230 140 v12 M230 240 v12 M174 196 h12 M274 196 h12"/>
-        </g>
-        <path d="M252 134 L240 168 L258 178 L236 214" fill="none" stroke="#2e3348" stroke-width="3.5" stroke-linejoin="round"/>
-        <g class="hand"><path d="M230 196 L230 148" stroke="#f2a242" stroke-width="8" stroke-linecap="round"/></g>
-        <path d="M230 196 L262 214" stroke="#2e3348" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="230" cy="196" r="8" fill="#2e3348"/>
-        <!-- displej s datem -->
-        <rect x="168" y="276" width="124" height="34" rx="9" fill="#262b4a" stroke="#2e3348" stroke-width="4"/>
-        <text x="230" y="301" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="#ff7b6b">??.??.????</text>
-        <!-- páka -->
-        <path d="M344 200 L386 168" stroke="#2e3348" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="390" cy="164" r="14" fill="#f3a6b8" stroke="#2e3348" stroke-width="5"/>
-        <!-- komín a uvolněné kolečko -->
-        <rect x="300" y="68" width="30" height="44" rx="6" fill="#353c66" stroke="#2e3348" stroke-width="5"/>
-        <g class="gear-c" fill="#f3a6b8" stroke="#2e3348" stroke-width="4">
-          <g transform="translate(330 92) scale(.36)">
-            <use href="#tooth"/><use href="#tooth" transform="rotate(60)"/><use href="#tooth" transform="rotate(120)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(240)"/><use href="#tooth" transform="rotate(300)"/>
-            <circle r="50" stroke-width="10"/><circle r="18" fill="#353c66" stroke-width="10"/>
-          </g>
-        </g>
-        <!-- obláček kouře -->
-        <g fill="#c9cce4" stroke="#2e3348" stroke-width="4" opacity=".95">
-          <circle cx="292" cy="44" r="16"/><circle cx="268" cy="34" r="12"/><circle cx="312" cy="26" r="10"/>
-        </g>
-        <!-- jiskry -->
-        <g fill="#ffe27a" stroke="#2e3348" stroke-width="3" stroke-linejoin="round">
-          <path class="spark" d="M108 120 l10 -26 l6 18 l14 -6 l-10 26 l-6 -18 z"/>
-          <path class="spark s2" d="M392 238 l18 -14 l-4 16 l14 2 l-18 14 l4 -16 z"/>
-          <path class="spark s3" d="M178 72 l6 -20 l6 14 l12 -4 l-6 20 l-6 -14 z"/>
-        </g>
-        <!-- odlétající kousky historie -->
-        <g stroke="#2e3348" stroke-width="4" stroke-linejoin="round">
-          <g class="flying"><path d="M40 190 L60 150 L80 190 Z" fill="#e8b04a"/></g>
-          <g class="flying f2"><ellipse cx="420" cy="96" rx="14" ry="18" fill="#fffdf6"/></g>
-          <g class="flying f3"><path d="M30 70 l40 -6 M50 50 v40" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="90" r="7" fill="#f2a242"/></g>
-        </g>
-      </svg>
-    </div>
-  </div>
+<header>
+  <a class="logo" href="/">playio</a>
+  <span class="status"><i></i>připravujeme</span>
 </header>
 
-<main class="wrap">
+<main>
+  <h1 id="h1" aria-label="Hra začíná na papíře.">
+    <span class="row" data-text="Hra začíná"></span>
+    <span class="row red" data-text="na papíře."></span>
+  </h1>
 
-  <section class="story">
-    <div class="letter">
-      <span class="stamp">PŘÍSNĚ TAJNÉ</span>
-      <p>Milý opraváři, milá opravářko,</p>
-      <p>můj stroj času se při posledním skoku rozbil a jeho součástky se rozkutálely do různých století. Sám to nezvládnu. Potřebuju někoho chytrého, kdo umí luštit šifry, všímá si detailů a nebojí se dobrodružství.</p>
-      <p>Až přijde můj první dopis, budu potřebovat tvoji pomoc.</p>
-      <p class="sig">— Profesor Tik-Tak</p>
+  <div class="cut" aria-hidden="true"><span>tady se papír mění v obrazovku</span></div>
+
+  <div class="text">
+    <p>Domů přijde dopis. Dítě ho vytiskne, vezme tužku a luští. <strong>Teprve vyluštěný kód odemkne kousek hry na tabletu</strong> – a ta ho zase pošle zpátky ke stolu. Hry, ve kterých se nejdřív přemýšlí a až pak kliká.</p>
+
+    <div class="cipher">
+      <p class="label">Zkus první šifru</p>
+      <div class="glyphs" id="glyphs" role="img" aria-label="Krátká zpráva zapsaná zednářskou šifrou"></div>
+      <div class="answer">
+        <button type="button" id="reveal">Ukázat řešení</button>
+        <output id="out" aria-live="polite"></output>
+      </div>
     </div>
-    <div class="pieces">
-      <h3>Kam se kousky ztratily?</h3>
-      <ul>
-        <li><span aria-hidden="true">🦖</span> Do pravěku mezi dinosaury</li>
-        <li><span aria-hidden="true">🏺</span> Do starověkého Egypta</li>
-        <li><span aria-hidden="true">🏰</span> Na středověký hrad</li>
-        <li><span aria-hidden="true">🚀</span> A jeden až do budoucnosti</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="jak">
-    <p class="kicker">Jak to bude fungovat</p>
-    <h2>Příběh na pokračování – napůl na papíře, napůl na tabletu</h2>
-    <p class="intro">Žádná nekonečná obrazovka. Hra střídá tužku a nůžky s krátkými misemi na tabletu, takže dítě přemýšlí, kreslí, hledá – a obrazovka je jen jedna z cest.</p>
-    <ol class="steps">
-      <li><div class="ico" aria-hidden="true">✉️</div><h3>Přijde dopis</h3><p>Rodičům dorazí e-mailem nová epizoda s dopisem od profesora.</p></li>
-      <li><div class="ico" aria-hidden="true">🖨️</div><h3>Vytiskneš a luštíš</h3><p>Šifry, hádanky a mapy na papíře. Stačí černobílá tiskárna.</p></li>
-      <li><div class="ico" aria-hidden="true">📱</div><h3>Mise na tabletu</h3><p>Kód z papíru odemkne krátkou hru – a v ní další stopu.</p></li>
-      <li><div class="ico" aria-hidden="true">⚙️</div><h3>Součástka je zpět</h3><p>Stopa vede zpátky na papír a stroj je zase o kousek blíž opravě.</p></li>
-    </ol>
-  </section>
-
-  <section>
-    <p class="kicker">Co děti čeká</p>
-    <h2>Šifry, hádanky a malé hry</h2>
-    <div class="chips">
-      <span class="chip">🔐 tajné šifry</span>
-      <span class="chip">🗺️ mapy a stopy</span>
-      <span class="chip">🧩 logické hádanky</span>
-      <span class="chip">✂️ skládačky z papíru</span>
-      <span class="chip">🕹️ mini hry na tabletu</span>
-      <span class="chip">🎬 video od profesora přes QR kód</span>
-      <span class="chip">🧭 cesty, kde volíš, kudy dál</span>
-    </div>
-  </section>
-
-  <section>
-    <p class="kicker">Pro rodiče</p>
-    <h2>Dobrodružství bez velké přípravy</h2>
-    <div class="parents">
-      <div><h3>Stačí tisk</h3><p>Nic se nevyrábí ani nenakupuje. Vytisknout, případně přeložit a slepit papír.</p></div>
-      <div><h3>Děti zvládnou samy</h3><p>Úkoly jsou postavené tak, aby je děti luštily samostatně – vy jen podáte tužku.</p></div>
-      <div><h3>Rozumná dávka obrazovky</h3><p>Tablet je jen krátký mezikrok. Většina hraní se odehrává u stolu s papírem.</p></div>
-    </div>
-  </section>
-
-  <section class="game">
-    <img src="/modrydobrodruh/img/hrdina.jpg" width="280" height="360" alt="Modrý dobrodruh">
-    <div>
-      <h2>Nechce se vám čekat?</h2>
-      <p>Mezitím si zahrajte Modrého dobrodruha – naši první hru, která běží rovnou v prohlížeči.</p>
-    </div>
-    <a class="btn" href="/modrydobrodruh/">Hrát teď</a>
-  </section>
-
-  <footer>playio.cz · hry a hraní pro děti</footer>
+  </div>
 </main>
 
+<footer>
+  <span>playio.cz</span>
+  <span>hry pro děti, které rády přemýšlejí</span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // nadpis se "vyluští" z náhodných znaků
+  const noise = '#%&@*+=?/<>{}[]§';
+  document.querySelectorAll('#h1 .row').forEach((row, ri) => {
+    const txt = row.dataset.text;
+    row.setAttribute('aria-hidden', 'true');
+    [...txt].forEach((c, i) => {
+      const s = document.createElement('span');
+      row.appendChild(s);
+      if (c === ' ' || reduce) { s.textContent = c; return; }
+      s.textContent = noise[Math.floor(Math.random() * noise.length)];
+      const stop = 350 + ri * 420 + i * 70 + Math.random() * 120;
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        if (Date.now() - t0 >= stop) { s.textContent = c; clearInterval(iv); return; }
+        s.textContent = noise[Math.floor(Math.random() * noise.length)];
+      }, 55);
+    });
+  });
+
+  // zednářská (pigpen) šifra
+  const msg = 'BRZY TO ZACNE';
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  function glyph(ch) {
+    const svg = el('svg', { viewBox: '0 0 26 26', 'aria-hidden': 'true' });
+    const k = ch.charCodeAt(0) - 65;
+    if (k < 18) { // A–I bez tečky, J–R s tečkou: mřížka #
+      const i = k % 9, r = Math.floor(i / 3), c = i % 3;
+      if (r > 0) svg.append(el('line', { x1: 2, y1: 2, x2: 24, y2: 2 }));
+      if (r < 2) svg.append(el('line', { x1: 2, y1: 24, x2: 24, y2: 24 }));
+      if (c > 0) svg.append(el('line', { x1: 2, y1: 2, x2: 2, y2: 24 }));
+      if (c < 2) svg.append(el('line', { x1: 24, y1: 2, x2: 24, y2: 24 }));
+      if (k >= 9) svg.append(el('circle', { cx: 13, cy: 13, r: 2.6 }));
+    } else { // S–V bez tečky, W–Z s tečkou: kříž X
+      const i = (k - 18) % 4;
+      svg.append(el('polyline', { points: ['2,2 13,22 24,2', '2,2 22,13 2,24', '24,2 4,13 24,24', '2,24 13,4 24,24'][i] }));
+      const d = [[13, 9], [9, 13], [17, 13], [13, 17]][i];
+      if (k >= 22) svg.append(el('circle', { cx: d[0], cy: d[1], r: 2.4 }));
+    }
+    return svg;
+  }
+  const box = document.getElementById('glyphs');
+  for (const ch of msg) {
+    if (ch === ' ') { const g = document.createElement('span'); g.className = 'gap'; box.append(g); }
+    else box.append(glyph(ch));
+  }
+  const out = document.getElementById('out'), btn = document.getElementById('reveal');
+  btn.addEventListener('click', () => {
+    const on = !out.textContent;
+    out.textContent = on ? 'Brzy to začne' : '';
+    btn.textContent = on ? 'Schovat' : 'Ukázat řešení';
+  });
+})();
+</script>
 </body>
 </html>
