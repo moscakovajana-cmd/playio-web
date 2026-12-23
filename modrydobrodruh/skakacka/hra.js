@@ -1,4 +1,6 @@
 'use strict';
+// když se hra nerozběhne (třeba chybí 3D grafika), řekneme to místo věčného načítání
+addEventListener('error', () => { const l = document.getElementById('loading'); if (l && !l.hidden) l.textContent = 'Hru se nepodařilo spustit. Zkus obnovit stránku nebo jiný prohlížeč.'; });
 // =====================================================================
 // Modrý dobrodruh 4 – plošinovka v chodbě: bedny, otočka, skoky
 // Biomy, tratě biomů a dekorace jsou v souboru svety.js.
